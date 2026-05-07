@@ -13,15 +13,15 @@
 // === Constants ===
 
 // === State ===
-let inputNumbers = [];
-let evenNumbers = [];
-let oddNumbers = [];
+let bank = [];
+let evens = [];
+let odds = [];
 
 function sortOne(number) {
   if (number % 2 === 0) {
-    evenNumbers.push(number);
+    evens.push(number);
   } else {
-    oddNumbers.push(number);
+    odds.push(number);
   }
   render();
 }
@@ -29,9 +29,9 @@ function sortOne(number) {
 function sortAll(numbers) {
   for (number of numbers) {
     if (number % 2 === 0) {
-      evenNumbers.push(number);
+      evens.push(number);
     } else {
-      oddNumbers.push(number);
+      odds.push(number);
     }
     render();
   }
@@ -43,13 +43,23 @@ function InputForm() {
   const $form = document.createElement("form");
   $form.classList.add("input-form");
   $form.innerHTML = `
-    <label> Add a number <input name="number" type="number" /></label> 
-  
+    <label for="enternumber"> Enter number:</label>
+    <input type="number" name="newnumber" id="newnumber"><br>
+    
+    <button type="submit" data-action="add"> Add number</button> 
+    <button type="submit" data-action="sortOne"> Sort 1</button>
+    <button type="submit" data-action="sortAll"> Sort All</button>
   `;
 
   $form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const data = new FormData($form);
+    const action = event.submitter.dataset.action;
+    if (action === "add") {
+      const data = new FormData($form);
+      const number = data.get("number");
+      if (number === null || number === "") return;
+      addToBank(+number);
+    }
   });
   return $form;
 }
