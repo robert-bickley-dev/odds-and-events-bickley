@@ -76,14 +76,24 @@ function InputForm() {
   return $form;
 }
 
-function SortOne() {
-  const $button = document.createElement("button");
-  $button.classList.add("sort-one");
-  $button.innerHTML = `"Sort 1"`;
-  $button.addEventListener("click", () => {
-    sortOne(inputNumbers[0]);
-  });
-  return $button;
+function NumberInBank(number) {
+  const $span = document.createElement("span");
+  $span.textContent = number;
+  return $span;
+}
+
+function NumberBank(label, numbers) {
+  const $bank = document.createElement("section");
+  $bank.classList.add("bank");
+  $bank.innerHTML = `
+    <h2>${label}</h2>
+    <output></output>
+  `;
+
+  const $numbers = numbers.map(NumberInBank);
+  $bank.querySelector("output").replaceChildren(...$numbers);
+
+  return $bank;
 }
 
 // === Render ===
@@ -91,7 +101,7 @@ function SortOne() {
 function render() {
   const $app = document.querySelector("#app");
   $app.innerHTML = `
-      <h1>Number Sorter</h1>
+      <h1>Odds and Events</h1>
       <input-form></input-form>
       <sort-one-button></sort-one-button>
       <sort-all-button></sort-all-button>
