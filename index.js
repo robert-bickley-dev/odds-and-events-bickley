@@ -17,6 +17,11 @@ const bank = [];
 const evens = [];
 const odds = [];
 
+function addtoBank(number) {
+  bank.push(number);
+  render();
+}
+
 function sort() {
   const number = bank.shift();
   if (number % 2 === 0) {
@@ -58,8 +63,14 @@ function InputForm() {
     if (action === "add") {
       const data = new FormData($form);
       const number = data.get("number");
+
       if (number === null || number === "") return;
+
       addToBank(+number);
+    } else if (action === "sortOne") {
+      sortOne();
+    } else if (action === "sortAll") {
+      sortAll();
     }
   });
   return $form;
