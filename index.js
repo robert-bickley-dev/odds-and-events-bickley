@@ -17,13 +17,13 @@ let bank = [];
 let evens = [];
 let odds = [];
 
-function sortOne(number) {
+function sort(number) {
+  const number = bank.shift();
   if (number % 2 === 0) {
     evens.push(number);
   } else {
     odds.push(number);
   }
-  render();
 }
 
 function sortAll(numbers) {
