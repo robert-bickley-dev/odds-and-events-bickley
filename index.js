@@ -13,11 +13,11 @@
 // === Constants ===
 
 // === State ===
-let bank = [];
-let evens = [];
-let odds = [];
+const bank = [];
+const evens = [];
+const odds = [];
 
-function sort(number) {
+function sort() {
   const number = bank.shift();
   if (number % 2 === 0) {
     evens.push(number);
@@ -26,15 +26,16 @@ function sort(number) {
   }
 }
 
-function sortAll(numbers) {
-  for (number of numbers) {
-    if (number % 2 === 0) {
-      evens.push(number);
-    } else {
-      odds.push(number);
-    }
-    render();
+function sortOne() {
+  sort();
+  render();
+}
+
+function sortAll() {
+  while (bank.length) {
+    sort();
   }
+  render();
 }
 
 // === Components ===
