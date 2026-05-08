@@ -17,7 +17,7 @@ const bank = [];
 const evens = [];
 const odds = [];
 
-function addtoBank(number) {
+function addToBank(number) {
   bank.push(number);
   render();
 }
@@ -45,13 +45,13 @@ function sortAll() {
 
 // === Components ===
 
-function InputForm() {
+function NumberForm() {
   const $form = document.createElement("form");
-  $form.classList.add("input-form");
+  $form.classList.add("number-form");
   $form.innerHTML = `
-    <label for="enternumber"> Enter number:</label>
-    <input type="number" name="newnumber" id="newnumber"><br>
-    
+    <label> Enter number:
+    <input name="number" type="number" />
+    </label>
     <button type="submit" data-action="add"> Add number</button> 
     <button type="submit" data-action="sortOne"> Sort 1</button>
     <button type="submit" data-action="sortAll"> Sort All</button>
@@ -102,15 +102,18 @@ function render() {
   const $app = document.querySelector("#app");
   $app.innerHTML = `
       <h1>Odds and Events</h1>
-      <input-form></input-form>
-      <sort-one-button></sort-one-button>
-      <sort-all-button></sort-all-button>
-      <even-form></even-form>
-      <odd-form></odd-form>
+      <NumberForm></NumberForm>
+      <NumberBank id="bank"></NumberBank>
+      <NumberBank id="evens"></NumberBank>
+      <NumberBank id="odds"></NumberBank>
       `;
 
-  const $inputForm = InputNumber();
-  $app.querySelector("input-form").replaceWith($inputForm);
+  $app.querySelector("NumberForm").replaceWith(NumberForm());
+  $app.querySelector("NumberBank#bank").replaceWith(NumberBank("Bank", bank));
+  $app
+    .querySelector("NumberBank#evens")
+    .replaceWith(NumberBank("Evens", evens));
+  $app.querySelector("NumberBank#odds").replaceWith(NumberBank("Odds", odds));
 }
 
 render();
